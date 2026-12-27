@@ -21,7 +21,6 @@ const program = {
   passMark: 80
 };
 
-// The questions below are placeholders until the final ones are written.
 // Each question is: the question, the right answer, two wrong answers, and the clue shown afterwards.
 // The page mixes up the order of the questions and answers.
 const courses = {
@@ -31,23 +30,23 @@ const courses = {
     grades: [3, 4, 5],
     video: "",  // the YouTube video id, for example "dQw4w9WgXcQ"
     first: [
-      ["A pop-up says you won a free tablet and must tap in 60 seconds. What is the best thing to do?", "Close it and tell an adult", "Tap fast before it is gone", "Send it to a friend to try", "A surprise prize with a countdown is a common trick."],
-      ["Someone in a game says they work there and need your password. What do you do?", "Keep it secret and tell an adult", "Give it, because they work there", "Give them half of it", "Real game helpers do not need your password."],
-      ["Which of these should stay private?", "Your home address", "Your favorite color", "The best pizza topping", "An address tells a stranger where to find you."],
-      ["You get a voice message that sounds like your aunt, but it asks for something strange. What do you do?", "Ask a parent to call your aunt", "Do what it says, because it is your aunt's voice", "Reply with your address", "Computers can copy a voice, so check another way."],
-      ["You tapped something and now you think it was a trick. What comes first?", "Stop and tell a trusted adult", "Keep it a secret", "Tap more to see what happens", "Telling someone quickly makes it easier to fix."]
+      ["What is a scam?", "A trick to get something from you", "A hard level in a game", "A kind of computer", "A scammer wants your money, your account or your information."],
+      ["Which one should you keep private online?", "Your home address", "Your favorite animal", "A joke you like", "Your address could help a stranger find you."],
+      ["Which password would be hardest to guess?", "Four random words together", "Your pet’s name", "Your birthday", "Long passwords made from random words are much harder to guess."],
+      ["You find a new game you want to download. What should you do first?", "Ask an adult", "Download it quickly", "Send it to your friends", "Ask first, before you download, buy or chat with someone new."],
+      ["Something online makes you feel worried. What is the best thing to do?", "Tell an adult you trust", "Keep it a secret", "Wait a week to see what happens", "Trusted adults can help, and you are not in trouble."]
     ],
     final: [
-      ["An ad says, \"Get 5,000 free gems! Just log in here.\" What is it most likely to be?", "A trick to get your login", "A gift from the game", "A prize you earned", "Free game money is common bait."],
-      ["Why do tricks say \"Hurry\"?", "So you act before you think", "So you do not miss dinner", "Because the prize is heavy", "A rush is meant to stop you from checking."],
-      ["A player you do not know says, \"I'm your friend from school. What's your password?\" What do you do?", "Say no and ask your friend in person", "Send it, because friends share", "Ask for their password first", "People online can pretend to be someone you know."],
-      ["Who should know your passwords?", "Only you and your parent or guardian", "Your best friend", "Anyone who asks nicely", "Even good friends should not have your password."],
-      ["A picture online looks very real. What does that prove?", "Nothing by itself, because AI can make pictures", "That it happened", "That the person who posted it is honest", "Looking real is not proof."],
-      ["\"Grandma\" sends a message from a new number asking for a gift card code. What is a good way to check?", "Call Grandma on the number your family already has", "Reply to the new number and ask if it is her", "Send the code and ask later", "Use a number you already know, not the one in the message."],
-      ["What are the three steps after you spot a trick?", "Stop, block, tell", "Tap, reply, share", "Laugh, copy, send", "Stop, block the sender and tell a trusted adult."],
-      ["What can a family code word help you do?", "Check that a caller is really family", "Win more games", "Make your tablet faster", "A copied voice will not know the secret word."],
-      ["A message from the library says your book is ready. It has no link and asks for nothing. What does it look like?", "It looks fine, and you can check at the library", "It must be a trick", "You need to send your password", "It asks for nothing secret, and it is easy to check."],
-      ["Your friend was fooled by a trick and feels silly. What is the best thing to say?", "It can happen to anyone. Let's tell an adult", "Do not tell anybody", "That would never happen to me", "Tricks are built to fool people, so asking for help is smart."]
+      ["A pop-up says, “You won a bike! Type your address to get it.” What does it really want?", "Your information", "To give you a present", "To teach you to ride", "The prize is there to get you excited so you type before you think."],
+      ["Someone says, “Tell me your game login and I’ll add free coins.” What could you lose?", "Your account", "Only one game", "Nothing, because coins are free", "With your login, someone can take over your account."],
+      ["A player in your game asks, “What’s your favorite food?” What is true?", "It’s usually okay to share", "It tells them where you live", "It opens your account", "Lots of people like the same foods. It can’t help a stranger find you."],
+      ["You took a photo by your front door, and the house number shows. What should you do?", "Ask a parent before you post it", "Post it right away", "Post it with your full name", "Photos can give away private facts, like where you live."],
+      ["Which one is the best password idea?", "A few random words that don’t go together", "Your first name and your age", "The word “password”", "Random words are long, hard to guess and easy to picture."],
+      ["Who should know your password?", "Only your parent or guardian", "Your best friend", "Your whole class", "Keep passwords secret, even from friends."],
+      ["A game says, “Buy this hat for only 99 cents!” What should you do?", "Ask an adult first", "Buy it, because it’s cheap", "Use a friend’s account to buy it", "Even small things in games can cost real money."],
+      ["Someone new in a game says, “Let’s chat on a different app.” What should you do?", "Stay where you are and show an adult", "Switch apps with them", "Give them your phone number instead", "You can’t see who is really typing, so ask before you chat with someone new."],
+      ["Why should you pick three trusted adults, not just one?", "If one is busy, you can go to the next", "So they can guess your password", "So you never have to tell anyone", "Keep going until somebody listens."],
+      ["You typed your phone number into a website, and now you’re worried. What should you do?", "Tell a trusted adult right away", "Hide it so you don’t get in trouble", "Type it in again", "Tricks fool grown-ups too. Telling someone quickly makes it easier to fix."]
     ]
   },
   "6-8": {
@@ -56,23 +55,23 @@ const courses = {
     grades: [6, 7, 8],
     video: "",
     first: [
-      ["A text says your account will be deleted in 10 minutes unless you log in. Which pressure is it using?", "Urgency", "Friendship", "Reward", "A short deadline pushes you to act before you check."],
-      ["A message has perfect spelling and a real-looking logo. What does that tell you?", "Very little, because AI and copying make that easy", "It is safe to open", "It came from the real company", "Check the sender, the link and the request instead."],
-      ["A friend's account sends \"vote for me\" with a link to sign in. What is the safest check?", "Ask your friend in person or by phone", "Ask in the same chat", "Open the link to see if it looks real", "If the account was taken over, the same chat reaches the scammer."],
-      ["A trader offers a rare game item if you go first. What is the biggest warning sign?", "They want you to give something before you get anything", "The item is rare", "They play the same game as you", "Going first leaves you with no way to get it back."],
-      ["You typed your password into a fake page. What should you do first?", "Tell an adult and change the password", "Wait to see if anything happens", "Delete the game", "Acting quickly limits the damage."]
+      ["What are scammers usually after?", "Money, accounts or information", "Only cash", "Only famous people", "One stolen account or detail can help them get more."],
+      ["What is a digital footprint?", "The trail you leave online", "A fitness app", "A type of password", "It includes your posts, photos, comments and usernames."],
+      ["What does two-step sign-in do?", "Asks for something else after your password", "Makes you type your password twice", "Signs you in to two apps at once", "A stolen password alone isn’t enough to get in."],
+      ["Which permission does a flashlight app need?", "The light", "Your contacts", "Your location", "Ask if the app needs it to do its job."],
+      ["Why should you turn on automatic updates?", "They fix security holes", "They make your posts private", "They replace your passwords", "Updates close gaps that attackers could use."]
     ],
     final: [
-      ["\"This is the principal. Send me the class login now.\" Which pressure tactic is this?", "Authority", "Reward", "Humor", "It uses an important person's title so you will not question it."],
-      ["\"You're our 1,000th visitor! Claim your phone.\" Which pressure tactic is this?", "Reward", "Fear", "Authority", "An exciting prize makes people skip the checks."],
-      ["Which web address most likely belongs to a company called Bluefox at bluefox.example?", "help.bluefox.example", "bluefox-help.login.example", "bluef0x.example", "Read the end of the address. Extra words and swapped letters are clues."],
-      ["You get a call that sounds exactly like your brother asking for money. What should you do?", "Hang up and call him on the number you know", "Ask the caller to prove it by talking more", "Send a small amount to be safe", "AI can clone a voice, so a familiar voice is not proof."],
-      ["A video shows a celebrity giving away money. What is the best check?", "Look for it on the celebrity's official account or trusted news", "Look closely at the face", "Read the comments", "Faces can be faked, so check the source."],
-      ["Why is it risky to use one password everywhere?", "One stolen password opens all your accounts", "Websites do not allow it", "It is harder to remember", "Thieves try a stolen password on other sites."],
-      ["What does two-step sign-in do?", "Asks for a second proof besides your password", "Makes you type your password twice", "Shares your password with a parent", "A thief with only your password is still locked out."],
-      ["A site offers a free cheat download and tells you to turn off your antivirus. What is it most likely to be?", "A way to put harmful software on your device", "A faster way to install", "A normal step for games", "Being told to turn off protection is a strong warning sign."],
-      ["Someone sends you a sign-in code by mistake and asks you to read it back. What do you do?", "Do not share it, and tell an adult", "Read it back to be polite", "Post it so the owner can find it", "The code may be the key to your own account."],
-      ["A friend clicked a bad link and is embarrassed. What helps most?", "Help them tell an adult and change the password now", "Agree to keep it quiet", "Tell them to make a new account and forget it", "Quick help without shame limits the damage."]
+      ["A message has perfect spelling and mentions your team’s name. What does that prove?", "Nothing on its own", "That it’s real", "That a friend sent it", "AI tools can write clean, personal messages. Look at what the message wants."],
+      ["You get a link: “Your game account will be deleted. Log in here to save it.” What should you do?", "Open the game yourself and check", "Log in with the link", "Reply and ask if it’s real", "A fake login page can look real and save whatever you type."],
+      ["Which username gives a stranger the fewest clues?", "PixelPancake", "emma_tennis_2013", "carlos.lincolnmiddle", "A good username leaves out your name, school, sport and birth year."],
+      ["You’re at a concert and want to post about it. What is the safest choice?", "Post after you leave", "Post live with your location on", "Post your seat number", "Posting later doesn’t show strangers where you are right now."],
+      ["A shopping site leaks your password, and you also used it for your email. What should you do?", "Change it everywhere you used it", "Change it only on the shopping site", "Add a 1 to the end of it", "Start with email, because password reset links usually go there."],
+      ["Someone who says they’re from an app’s help team asks for your sign-in code. What should you do?", "Don’t share it with anyone", "Send it, because they’re from support", "Send only half of it", "The code is the second lock on your account."],
+      ["A drawing app asks for your contacts and your location. What should you do?", "Don’t allow either one", "Allow both to be polite", "Allow only your contacts", "A drawing app doesn’t need them to do its job."],
+      ["Which place is the safest choice for getting a new app?", "Your device’s official app store", "A link in a group chat", "A pop-up ad", "Apps there are checked. Still look at who made it, and ask a parent."],
+      ["You’re checking your privacy settings. Which choice protects you most?", "Private profile, messages from people you know", "Public profile, messages from anyone", "Public profile, location always on", "Check it together with a parent."],
+      ["You typed your password into a page that now looks fake. What should you do first?", "Tell a trusted adult and change the password", "Wait to see if anything happens", "Delete the page from your history and forget it", "Acting quickly makes it easier to fix, and it happens to adults too."]
     ]
   }
 };
