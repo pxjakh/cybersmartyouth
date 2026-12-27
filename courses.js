@@ -49,10 +49,10 @@ const courses = {
   },
   "6-8": {
     title: "Lock Down Your Digital Life",
-    open: false,
+    open: true,
     name: "Grades 6 to 8",
     grades: [6, 7, 8],
-    video: "",
+    video: "VjsTbjv-JYg",
     first: [
       ["What are scammers usually after?", "Money, accounts or information", "Only cash", "Only famous people", "One stolen account or detail can help them get more."],
       ["What is a digital footprint?", "The trail you leave online", "A fitness app", "A type of password", "It includes your posts, photos, comments and usernames."],

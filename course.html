@@ -261,6 +261,7 @@ function paint(c, name) {
 }
 
 $("practice").hidden = anyOpen && !practice;
+if (test) $("practice").firstElementChild.textContent = "Test page. Sign-ups on this page are not sent or saved.";
 $("restart").onclick = () => { try { localStorage.removeItem(KEY); } catch {} state = { step: 0 }; draw(); };
 addEventListener("hashchange", () => { if (!state.step) draw(); });
 load();
