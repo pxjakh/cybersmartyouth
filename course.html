@@ -106,7 +106,7 @@ function signup() {
   const grades = (wanted ? [wanted] : Object.values(courses)).flatMap(c => c.grades);
   show(`<form class="card" id="form">
     <h1>Parents, sign your child up</h1>
-    <p>The course is free and takes about 25 minutes. A parent or guardian fills this in, then the student takes over.</p>
+    <p>The course is free and takes about 30 minutes. A parent or guardian fills this in, then the student takes over.</p>
     <fieldset><legend>Parent or guardian</legend><div class="pair">
       <label>Your name<input id="parent" autocomplete="name" maxlength="80" required></label>
       <label>Your email<input id="email" type="email" autocomplete="email" maxlength="120" required></label></div></fieldset>
@@ -170,7 +170,7 @@ function firstQuiz() {
 function video() {
   const id = course().video;
   show(`<div class="card"><h1>Watch the video</h1>
-    <p>You got ${state.first}% on the first quiz. Now watch for the clues that give scams away. The final quiz comes next.</p>
+    <p>You got ${state.first}% on the first quiz. Next is the video for ${esc(course().title)}. The final quiz comes after it.</p>
     ${id ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="Course video" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
       : `<div class="video" style="font-size:15px"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#d92b12"/><path d="M33 25l28 17-28 17z" fill="#fff"/></svg><p class="big" style="font-size:clamp(20px,5vw,26px)">Video coming soon</p><p>The two hosts explain with slides, 10 to 15 minutes</p></div>`}
     <button id="done" type="button">I watched it. Take the final quiz</button></div>`);
@@ -186,7 +186,7 @@ function finalQuiz() {
       return go(4);
     }
     show(`<div class="card"><h1>Almost there</h1>
-      <p>You got ${score}%, and you need ${program.passMark}% to pass. Scams are tricky, so read these clues and try again.</p>
+      <p>You got ${score}%, and you need ${program.passMark}% to pass. Read these clues, then try again.</p>
       <ul class="miss">${missed.map(m => `<li><b>${esc(m.q)}</b><br>${esc(m.clue)}</li>`).join("")}</ul>
       <div class="row"><button id="again" type="button">Try the quiz again</button><button id="rewatch" class="alt" type="button">Watch the video again</button></div></div>`);
     $("again").onclick = finalQuiz;
@@ -197,7 +197,7 @@ function finalQuiz() {
 function certificate() {
   const scores = `<ul class="scores"><li>First quiz: <b>${state.first}%</b><div class="bar"><i style="width:${state.first}%"></i></div></li>
     <li>Final quiz: <b>${state.score}%</b><div class="bar pass"><i style="width:${state.score}%"></i></div></li></ul>`;
-  const next = `<div class="next"><h2>Next level: live sessions</h2><p>You know the tricks. Next, practice on new ones live with the hosts. ${program.liveForm ? `Ask your parent to sign you up.</p><p style="margin-top:18px"><a class="btn" href="${program.liveForm}">Sign up for live sessions</a></p>` : "Dates are coming soon, and we will email your parent when they are set.</p>"}</div>`;
+  const next = `<div class="next"><h2>Next level: live sessions</h2><p>You know how to protect yourself. Next, learn to catch scammers, live with the hosts. ${program.liveForm ? `Ask your parent to sign you up.</p><p style="margin-top:18px"><a class="btn" href="${program.liveForm}">Sign up for live sessions</a></p>` : "Dates are coming soon, and we will email your parent when they are set.</p>"}</div>`;
   show(`<div class="card"><h1>You passed!</h1>${scores}
     <form id="named"><label>Name for your certificate<input id="name" autocomplete="off" maxlength="40" required></label>
     <p class="hint" style="margin:8px 0 16px">The name stays on this device. It is not sent to us.</p><button>Make my certificate</button></form></div>${next}`);
@@ -209,7 +209,7 @@ function certificate() {
       <canvas id="cert" width="1600" height="1130" role="img"></canvas>
       <div class="row"><button id="png" type="button">Save the certificate</button><button id="print" class="alt" type="button">Print it</button><button id="fix" class="alt" type="button">Change the name</button></div></div>${next}`);
     const c = $("cert");
-    c.setAttribute("aria-label", `Certificate for ${name}, ${course().name}, passed with ${state.score}% on ${state.date}`);
+    c.setAttribute("aria-label", `Certificate for ${name}, ${course().title}, ${course().name}, passed with ${state.score}% on ${state.date}`);
     paint(c, name);
     document.fonts?.load("700 60px Fredoka").then(() => document.fonts.load("600 40px Figtree")).then(() => paint(c, name)).catch(() => {});
     $("fix").onclick = certificate;
@@ -238,8 +238,8 @@ function paint(c, name) {
   do { x.font = `700 ${size}px Fredoka, sans-serif`; size -= 4; } while (x.measureText(name).width > 1250 && size > 36);
   x.fillStyle = "#d92b12"; x.fillText(name, W / 2, 575);
   x.fillStyle = "#ffc9dd"; x.fillRect(300, 620, W - 600, 8);
-  text("for learning to spot, check and shut down scams", 705, "600 40px Figtree, sans-serif", "#101a4d");
-  text(`${course().name} course, passed with ${state.score}%`, 768, "600 40px Figtree, sans-serif", "#101a4d");
+  text(`for completing ${course().title}`, 705, "600 40px Figtree, sans-serif", "#101a4d");
+  text(`${course().name}, passed with ${state.score}%`, 768, "600 40px Figtree, sans-serif", "#101a4d");
   text(state.date, 985, "600 36px Figtree, sans-serif", "#444d80");
   // Badge: a shield with a check mark
   x.save(); x.translate(W / 2, 868);

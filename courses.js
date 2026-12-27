@@ -21,10 +21,12 @@ const program = {
   passMark: 80
 };
 
+// The questions below are placeholders until the final ones are written.
 // Each question is: the question, the right answer, two wrong answers, and the clue shown afterwards.
 // The page mixes up the order of the questions and answers.
 const courses = {
   "3-5": {
+    title: "Be the Boss of Your Info",
     name: "Grades 3 to 5",
     grades: [3, 4, 5],
     video: "",  // the YouTube video id, for example "dQw4w9WgXcQ"
@@ -49,6 +51,7 @@ const courses = {
     ]
   },
   "6-8": {
+    title: "Lock Down Your Digital Life",
     name: "Grades 6 to 8",
     grades: [6, 7, 8],
     video: "",
