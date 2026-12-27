@@ -11,7 +11,7 @@ Near the bottom of `index.html`, fill in the `site` block. Anything left empty s
 - `email`: contact address for families
 - `instagram`: full link to the Instagram account
 
-Class names and the game messages are in the lists just below it.
+Class dates, topics and the game messages are in the lists just below it.
 
 ## Parent sign-up form
 

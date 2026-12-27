@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CyberSmart Youth</title>
-<meta name="claude:search" content="Website for CyberSmart Youth, a free live online program that teaches grades 3 to 8 to spot and stop scams. Visitors can play a short real-or-trick message game, see the ten-week class list, and read what parents need to know before signing up. Bright blue and pink illustrated landing page with a phone caught on a fishing hook.">
+<meta name="claude:search" content="Website for CyberSmart Youth, a free live online program that teaches grades 3 to 8 to spot and stop scams. Visitors can play a short real-or-trick message game, see the six class dates, and read what parents need to know before signing up. Bright blue and pink illustrated landing page with a phone caught on a fishing hook.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free live online classes that teach 3rd to 8th graders how to spot, check and stop scams, including ones made with AI.">
 <meta property="og:title" content="CyberSmart Youth">
@@ -63,7 +63,7 @@ nav a:hover{text-decoration:underline}
 .grp{border-radius:26px;padding:clamp(20px,3vw,34px);background:#fff;color:#101a4d}
 .grp.b{background:#ffc9dd}
 .grp ol{list-style:none;margin:18px 0 0;padding:0}
-.grp li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:2px solid #101a4d22}
+.grp li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:2px solid #101a4d22}
 .grp li>span{font:600 17px/1.5 Fredoka,sans-serif;color:#1f3fe0}
 .grp.b li>span{color:#a81c08}
 .grp strong{display:block;font-size:18px}
@@ -164,8 +164,8 @@ footer p{color:var(--soft)}
 </div></div></section>
 
 <section class="blue" id="classes"><div class="in">
-<h2>Ten weeks, two age groups</h2>
-<p class="lead">Each group has five live classes, one every two weeks. The groups take turns, so each class fits its age. All classes are on Sundays, 6 to 6:45 PM Eastern.</p>
+<h2>Three classes for each age group</h2>
+<p class="lead">Each group has three live classes, one every two weeks. The groups take turns, so each class fits its age. All classes are on Sundays, 6 to 6:45 PM Eastern.</p>
 <div class="two">
 <div class="grp"><h3>Grades 3 to 5</h3><p>Sorting games and short scam stories</p><ol id="g1"></ol></div>
 <div class="grp b"><h3>Grades 6 to 8</h3><p>Taking scams apart to see how they work</p><ol id="g2"></ol></div>
@@ -220,24 +220,9 @@ const site = {
   instagram: ""    // full link to the Instagram account
 };
 
-// One date per class, in order. All are Sundays in 2027.
-const youngDates = ["Feb 7", "Feb 21", "March 7", "March 21", "April 4"];
-const olderDates = ["Feb 14", "Feb 28", "March 14", "March 28", "April 11"];
-
-const young = [
-  ["Too good to be true", "Why free prizes and game money are common bait"],
-  ["Who is really asking?", "How people online pretend to be a friend or a game company"],
-  ["Keep your secrets safe", "Which facts are private, and why passwords stay secret"],
-  ["Real or made by AI?", "How AI makes pictures, voices and messages that seem real"],
-  ["Scam Squad finale", "Solve scam stories together using all three habits"]
-];
-const older = [
-  ["How scams push your buttons", "Four pressure tactics: urgency, reward, fear and authority"],
-  ["Phishing and hacked friends", "How to check the sender, the link and the request"],
-  ["Game, shopping and account traps", "How fake currency, cheats and shops steal accounts or money"],
-  ["Deepfakes and cloned voices", "Why a face or a voice is no longer proof"],
-  ["Shut it down and pass it on", "What to do in the first 10 minutes after a mistake"]
-];
+// One entry per class, in order: the date, then the topic. All are Sundays in 2027.
+const young = [["February 7", ""], ["February 21", ""], ["March 7", ""]];
+const older = [["February 14", ""], ["February 28", ""], ["March 14", ""]];
 const parts = [
   ["Welcome, class rules and a practice vote", 0, 4], ["Quick votes on last time's habit", 4, 8],
   ["See how the trick works", 8, 16], ["Vote game: real or trick", 16, 29, "big"],
@@ -253,10 +238,10 @@ const messages = [
 ];
 
 const $ = id => document.getElementById(id);
-const list = (rows, dates) => rows.map(([t, d], i) =>
-  `<li><span>${dates[i]}</span><div><strong>${t}</strong>${d}</div></li>`).join("");
-$("g1").innerHTML = list(young, youngDates);
-$("g2").innerHTML = list(older, olderDates);
+const list = rows => rows.map(([date, topic], i) =>
+  `<li><span>${date}</span><div><strong>Class ${i + 1}</strong>${topic || "Topic coming soon"}</div></li>`).join("");
+$("g1").innerHTML = list(young);
+$("g2").innerHTML = list(older);
 $("hour").innerHTML = parts.map(([t, a, b, c]) =>
   `<li class="${c || ""}"><span><b>${t}</b>, ${b - a}&nbsp;minutes</span><div class="track"><i style="left:${a / 45 * 100}%;width:${(b - a) / 45 * 100}%"></i></div></li>`).join("");
 
