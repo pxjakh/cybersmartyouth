@@ -15,7 +15,7 @@ Lesson titles and the game messages are in the lists just below it. To open a le
 
 ## Parent sign-up form
 
-Ask only for what the parent news list needs, such as the parent's name and email and the child's grade. Keep the answers out of this repository.
+The form is optional and for parents only. Ask for the parent's email and the child's grade group, not the child's name. Keep the answers out of this repository.
 
 ## Putting it online
 
