@@ -74,7 +74,10 @@ const KEY = "cybersmart-course";
 const steps = ["Sign up", "First quiz", "Video", "Final quiz", "Certificate"];
 const view = document.getElementById("view");
 const $ = id => document.getElementById(id);
-const practice = !program.signup.action;
+const practice = !program.signup.action || !program.signup.email;
+// These must match the choices on the Google Form exactly, or Google rejects the sign-up.
+const gradeNames = { 3: "3rd", 4: "4th", 5: "5th", 6: "6th", 7: "7th", 8: "8th" };
+const confirmText = "I am this student\u2019s parent or legal guardian and I am 18 or older.";
 let state = { step: 0 };
 
 // Only the step and scores are kept, in this browser, so a student can close the page and come back.
@@ -110,22 +113,23 @@ function signup() {
     <fieldset><legend>Student</legend><div class="pair">
       <label>Student's first name<input id="student" autocomplete="off" maxlength="40" required></label>
       <label>Grade<select id="grade" required><option value="">Choose a grade</option>${grades.map(g => `<option value="${g}">Grade ${g}</option>`).join("")}</select></label></div></fieldset>
-    <label class="check"><input type="checkbox" id="agree" required><span>I am this student's parent or legal guardian, and I am 18 or older.</span></label>
+    <label>How did you hear about us? (optional)<input id="heard" autocomplete="off" maxlength="120"></label>
+    <label class="check"><input type="checkbox" id="agree" required><span>I am this student's parent or legal guardian and I am 18 or older.</span></label>
     <p class="err" id="err" role="alert" hidden></p>
     <p class="hint">We use these details to run the course and to email you about it and the live sessions. Only the people running the program see them, and we delete them when it ends. Quiz answers and scores are never sent to us.</p>
     <button id="send">Start the course</button></form>`);
   $("form").onsubmit = async e => {
     e.preventDefault();
-    const d = { parent: $("parent").value.trim(), email: $("email").value.trim(), student: $("student").value.trim(), grade: $("grade").value };
+    const d = { parent: $("parent").value.trim(), email: $("email").value.trim(), student: $("student").value.trim(), grade: gradeNames[$("grade").value], confirm: confirmText, heard: $("heard").value.trim() };
     if (!d.parent || !d.student) { $("err").textContent = "Please fill in both names."; $("err").hidden = false; return; }
     if (!practice) {
       $("send").disabled = true;
       const body = new URLSearchParams();
-      for (const k in d) body.append(program.signup[k], d[k]);
+      for (const k in d) if (d[k] && program.signup[k]) body.append(program.signup[k], d[k]);
       try { await fetch(program.signup.action, { method: "POST", mode: "no-cors", body }); }
       catch { $("err").textContent = "The sign-up did not go through. Check your internet connection and try again."; $("err").hidden = false; $("send").disabled = false; return; }
     }
-    state = { course: Object.keys(courses).find(k => courses[k].grades.includes(+d.grade)) };
+    state = { course: Object.keys(courses).find(k => courses[k].grades.includes(parseInt(d.grade))) };
     go(1);
   };
 }

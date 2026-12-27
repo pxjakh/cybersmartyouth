@@ -18,12 +18,12 @@ In `courses.js`:
 
 ## Saving sign-ups
 
-Sign-ups go from the website into a private Google Form owned by a parent. While `action` is empty, the course runs in practice mode and sends nothing.
+Sign-ups go from the website into a private Google Form. While `action` or `email` is empty in `courses.js`, the course runs in practice mode and sends nothing.
 
-1. In the parent's Google account, make a form with four short-answer questions: Parent name, Parent email, Student first name, Grade. Do not require sign-in or collect email addresses.
-2. Publish the form so that anyone with the link can respond.
-3. Choose "Get pre-filled link", type a word in each box and copy the link. It contains the form id and an `entry.` number for each question.
-4. In `courses.js`, set `action` to `https://docs.google.com/forms/d/e/FORM_ID/formResponse` and fill in the four `entry.` numbers.
+1. The form needs these questions: parent's name, parent's email, student's first name (all short answer), grade (dropdown, 3rd to 8th), the parent confirmation (checkbox) and "How did you hear about us?" (short answer).
+2. Do not require sign-in or collect email addresses in the form's settings. Publish it for anyone with the link.
+3. Each question has an `entry.` number, which shows in the link from "Pre-fill form". Put the numbers in `courses.js`.
+4. If you change the grade choices or the confirmation wording on the form, change them in `course.html` too. They must match exactly.
 5. Send a test sign-up and check that it appears under Responses.
 
 The site cannot tell whether Google accepted a sign-up, so test again after any change to the form. Never put sign-ups in this repository, because anyone can read it.
