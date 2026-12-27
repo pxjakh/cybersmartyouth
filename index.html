@@ -221,8 +221,12 @@ const site = {
 };
 
 // One entry per class, in order: the date, then the topic. All are Sundays in 2027.
-const young = [["February 7", ""], ["February 21", ""], ["March 7", ""]];
-const older = [["February 14", ""], ["February 28", ""], ["March 14", ""]];
+const young = [
+  ["February 7", "Too good to be true"], ["February 21", "Who is really asking?"], ["March 7", "Scam Squad: shut it down"]
+];
+const older = [
+  ["February 14", "How scams push your buttons"], ["February 28", "Fake messages, faces and voices"], ["March 14", "Shut it down and pass it on"]
+];
 const parts = [
   ["Welcome, class rules and a practice vote", 0, 4], ["Quick votes on last time's habit", 4, 8],
   ["See how the trick works", 8, 16], ["Vote game: real or trick", 16, 29, "big"],
@@ -239,7 +243,7 @@ const messages = [
 
 const $ = id => document.getElementById(id);
 const list = rows => rows.map(([date, topic], i) =>
-  `<li><span>${date}</span><div><strong>Class ${i + 1}</strong>${topic || "Topic coming soon"}</div></li>`).join("");
+  `<li><span>${date}</span><div><strong>${topic}</strong>Class ${i + 1}</div></li>`).join("");
 $("g1").innerHTML = list(young);
 $("g2").innerHTML = list(older);
 $("hour").innerHTML = parts.map(([t, a, b, c]) =>
