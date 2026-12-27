@@ -23,7 +23,7 @@ const program = {
 const courses = {
   "3-5": {
     title: "Be the Boss of Your Info",
-    open: false,  // change to true to open this course to families
+    open: true,  // false shows "Coming soon" and stops sign-ups
     name: "Grades 3 to 5",
     grades: [3, 4, 5],
     video: "a2vIopZJviQ",  // the YouTube video id, the part after youtu.be/ in its link
