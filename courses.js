@@ -13,7 +13,7 @@ const program = {
   },
 
   // Link to the Google Form for live sessions. It shows after the certificate once it is filled in.
-  liveForm: "",
+  liveForm: "https://forms.gle/JvWAjDwWP6VHg3Ce7",
 
   passMark: 80
 };
@@ -25,6 +25,7 @@ const courses = {
     title: "Be the Boss of Your Info",
     open: true,  // false shows "Coming soon" and stops sign-ups
     name: "Grades 3 to 5",
+    live: "February 7, February 21 and March 7",
     grades: [3, 4, 5],
     video: "a2vIopZJviQ",  // the YouTube video id, the part after youtu.be/ in its link
     first: [
@@ -51,6 +52,7 @@ const courses = {
     title: "Lock Down Your Digital Life",
     open: true,
     name: "Grades 6 to 8",
+    live: "February 14, February 28 and March 14",
     grades: [6, 7, 8],
     video: "VjsTbjv-JYg",
     first: [

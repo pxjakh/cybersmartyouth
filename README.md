@@ -13,7 +13,7 @@ In `courses.js`:
 1. Paste each YouTube video id beside `video`.
 2. Check the questions. The right answer is always the second item in the list.
 3. Set up sign-ups, as below.
-4. Paste the Google Form link for live sessions beside `liveForm`.
+4. Paste the Google Form link for live sessions beside `liveForm`. The live dates are beside `live` in each course, and on the home page under "How it works".
 5. Change `open` to `true` for each course that is ready. The other one stays "Coming soon" and cannot be signed up for.
 
 ## Saving sign-ups

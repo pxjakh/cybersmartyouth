@@ -206,7 +206,7 @@ function finalQuiz() {
 function certificate() {
   const scores = `<ul class="scores"><li>First quiz: <b>${state.first}%</b><div class="bar"><i style="width:${state.first}%"></i></div></li>
     <li>Final quiz: <b>${state.score}%</b><div class="bar pass"><i style="width:${state.score}%"></i></div></li></ul>`;
-  const next = `<div class="next"><h2>Next level: live sessions</h2><p>You know how to protect yourself. Next, learn to catch scammers, live with the hosts. ${program.liveForm ? `Ask your parent to sign you up.</p><p style="margin-top:18px"><a class="btn" href="${program.liveForm}">Sign up for live sessions</a></p>` : "Dates are coming soon, and we will email your parent when they are set.</p>"}</div>`;
+  const next = `<div class="next"><h2>Next level: live sessions</h2><p>You know how to protect yourself. Next, learn to catch scammers, live with the hosts. ${program.liveForm ? `There are three free classes on Google Meet, on Sundays from 6 to 6:45 PM Eastern: <b>${course().live}</b>.</p><p>Ask your parent to sign you up.</p><p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="${program.liveForm}">Sign up for live sessions</a></p>` : "Dates are coming soon, and we will email your parent when they are set.</p>"}</div>`;
   show(`<div class="card"><h1>You passed!</h1>${scores}
     <form id="named"><label>Name for your certificate<input id="name" autocomplete="off" maxlength="40" required></label>
     <p class="hint" style="margin:8px 0 16px">The name stays on this device. It is not sent to us.</p><button>Make my certificate</button></form></div>${next}`);
