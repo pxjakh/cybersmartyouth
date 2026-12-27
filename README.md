@@ -7,15 +7,15 @@ The whole site is one file, `index.html`. It has no build step.
 Near the bottom of `index.html`, fill in the `site` block. Anything left empty stays off the page.
 
 - `signupForm`: link to the parent sign-up form
-- `startDate`: the line shown at the top of the page and beside the sign-up
+- `courseNews`: the line at the top of the page and beside the sign-up
 - `email`: contact address for families
 - `instagram`: full link to the Instagram account
 
-Class dates, topics and the game messages are in the lists just below it.
+Lesson titles and the game messages are in the lists just below it. To open a lesson, paste its video link beside the title. Until then it shows as "Coming soon".
 
 ## Parent sign-up form
 
-Ask only for the parent's name and email, the child's first name and grade, and a checkbox giving permission for the child to use Google Meet for the class. Keep the answers out of this repository.
+Ask only for what the parent news list needs, such as the parent's name and email and the child's grade. Keep the answers out of this repository.
 
 ## Putting it online
 
