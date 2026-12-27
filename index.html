@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>CyberSmart Youth</title>
-<meta name="claude:search" content="Website for CyberSmart Youth, a free video course that teaches grades 3 to 8 to spot and stop scams. Visitors can play a short real-or-trick message game, see the six planned lessons, and read what parents need to know. Bright blue and pink illustrated landing page with a phone caught on a fishing hook.">
+<meta name="claude:search" content="Website for CyberSmart Youth, two free video courses that teach grades 3 to 8 to spot and stop scams. Visitors can play a short real-or-trick message game, see how the two courses work, and read what parents need to know. Bright blue and pink illustrated landing page with a phone caught on a fishing hook.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free video lessons that teach 3rd to 8th graders how to spot, check and stop scams, including ones made with AI.">
+<meta name="description" content="Free video courses that teach 3rd to 8th graders how to spot, check and stop scams, including ones made with AI.">
 <meta property="og:title" content="CyberSmart Youth">
-<meta property="og:description" content="Free video lessons that teach 3rd to 8th graders how to spot, check and stop scams.">
+<meta property="og:description" content="Free video courses that teach 3rd to 8th graders how to spot, check and stop scams.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3fe0'/%3E%3Cpath d='M19 5v14a6 6 0 0 1-12 0l4 3' fill='none' stroke='%23ffc9dd' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,14 +62,11 @@ nav a:hover{text-decoration:underline}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:32px}
 .grp{border-radius:26px;padding:clamp(20px,3vw,34px);background:#fff;color:#101a4d}
 .grp.b{background:#ffc9dd}
-.grp ol{list-style:none;margin:18px 0 0;padding:0}
-.grp li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:2px solid #101a4d22}
-.grp li>span{font:600 17px/1.5 Fredoka,sans-serif;color:#1f3fe0}
-.grp.b li>span{color:#a81c08}
-.grp strong{display:block;font-size:18px}
+.grp p{margin-top:8px}.go{margin-top:20px!important}.grp .open{margin:0;padding:9px 20px}.act .open{margin:0}
 .blue{background:var(--blue);color:#fff}
 
-.steps div{padding:26px;border-radius:26px;background:var(--pink);color:var(--pinkink)}
+.path{list-style:none;margin:30px 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.path li{border-top:10px solid var(--blue);padding-top:14px}.path li:last-child{border-color:var(--hot)}.path p{margin-top:6px}
 
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin:32px 0 0}
 .rules dt{font:600 21px/1.2 Fredoka,sans-serif}.rules dd{margin:6px 0 0}
@@ -86,7 +83,7 @@ footer p{color:var(--soft)}
 [hidden]{display:none!important}
 @media(max-width:860px){.play,.faq{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-block:20px 0}
-.three,.rules{grid-template-columns:minmax(0,1fr)}nav{column-gap:18px}.logo{width:100%}.three{gap:26px}}
+.three,.rules{grid-template-columns:minmax(0,1fr)}nav{column-gap:18px}.logo{width:100%}.path{grid-template-columns:minmax(0,1fr)}.three{gap:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -96,14 +93,14 @@ footer p{color:var(--soft)}
 <div class="in">
 <nav aria-label="Main">
 <a class="logo" href="#top" id="top">CyberSmart Youth</a>
-<a href="#lessons">Lessons</a><a href="#parents">For parents</a><a href="#questions">Questions</a><a href="#signup">Sign up</a>
+<a href="#courses">Courses</a><a href="#parents">For parents</a><a href="#questions">Questions</a><a href="#signup">Sign up</a>
 </nav>
 <div class="hero">
 <div class="txt">
 <h1>Outsmart scams in the age of AI</h1>
-<p class="lead">Free video lessons for grades 3 to 8, made by teens. Kids learn to spot a trick, check it and shut it down, at their own pace.</p>
-<div class="act"><a class="btn" href="#try">Try to spot a scam</a><a class="btn alt" href="#lessons">See the lessons</a></div>
-<p class="when" data-start>The course is coming soon</p>
+<p class="lead">Free video courses for grades 3 to 8, made by teens. Learn to spot a trick, check it and shut it down, then earn a certificate.</p>
+<div class="act"><a class="btn" href="#try">Try to spot a scam</a><a class="btn alt" href="#courses">See the courses</a></div>
+<p class="when" data-start>The courses are coming soon</p>
 </div>
 <svg viewBox="0 0 620 620" role="img" aria-label="A phone showing a fake prize message caught on a fishing hook, with its three warning signs labeled">
 <defs><clipPath id="ph"><rect x="172" y="112" width="300" height="560" rx="30"/></clipPath>
@@ -158,49 +155,51 @@ footer p{color:var(--soft)}
 <h3>Shut it down</h3><p>Stop, block and tell someone. Being fooled is normal, so nobody gets in trouble for asking.</p></div>
 </div></div></section>
 
-<section class="blue" id="lessons"><div class="in">
-<h2>Three lessons for each age group</h2>
-<p class="lead">Pick your grade and start with lesson 1. Watch when it suits you, and pause or repeat as often as you like.</p>
+<section class="blue" id="courses"><div class="in">
+<h2>Pick your course</h2>
+<p class="lead">Each course takes about 25 minutes: two quizzes and one video of 10 to 15 minutes.</p>
 <div class="two">
-<div class="grp"><h3>Grades 3 to 5</h3><p>Sorting games and short scam stories</p><ol id="g1"></ol></div>
-<div class="grp b"><h3>Grades 6 to 8</h3><p>Taking scams apart to see how they work</p><ol id="g2"></ol></div>
+<div class="grp"><h3>Grades 3 to 5</h3><p>Spot trick offers, check who is really asking, and know what to do next.</p><p class="go"><a class="btn" href="course.html#grades-3-5" hidden>Start the course</a><span class="open">Coming soon</span></p></div>
+<div class="grp b"><h3>Grades 6 to 8</h3><p>See how scams push your buttons, check fake messages and cloned voices, and act fast after a mistake.</p><p class="go"><a class="btn" href="course.html#grades-6-8" hidden>Start the course</a><span class="open">Coming soon</span></p></div>
 </div></div></section>
 
 <section><div class="in">
-<h2>How a lesson works</h2>
-<div class="three steps">
-<div><h3>Watch the trick</h3><p>The hosts show how a scam works, using a made-up example.</p></div>
-<div><h3>Pause and decide</h3><p>Is it real or a trick? Choose your answer before the hosts explain the clues.</p></div>
-<div><h3>Try it at home</h3><p>Take away one habit and a small task to do with your family.</p></div>
-</div></div></section>
+<h2>How it works</h2>
+<ol class="path">
+<li><h3>Sign up</h3><p>A parent fills in a short form on this site.</p></li>
+<li><h3>First quiz</h3><p>See what you know already. You cannot fail it.</p></li>
+<li><h3>Watch</h3><p>The two hosts explain the tricks with slides.</p></li>
+<li><h3>Final quiz</h3><p>Get 80% to pass. Try as often as you need.</p></li>
+<li><h3>Certificate</h3><p>Save or print it with your name on it.</p></li>
+</ol>
+<p class="lead"><b>Next level:</b> students who pass can move on to live sessions with the hosts. Dates are coming soon.</p>
+</div></section>
 
 <section class="pink" id="parents"><div class="in">
 <h2>For parents</h2>
-<p class="lead">Two teen hosts in Georgia make the lessons.</p>
+<p class="lead">Two teen hosts in Georgia make the courses.</p>
 <dl class="rules">
 <div><dt>It is free</dt><dd>There is nothing to buy, and we do not take donations.</dd></div>
 <div><dt>Not scary</dt><dd>Every example is made up and right for the age group. We never ask students for passwords, usernames or private stories.</dd></div>
-<div><dt>No sign-up to watch</dt><dd>Your child can watch without making an account or giving us a name. This site has no ads, and we do not track visitors.</dd></div>
-<div><dt>Students stay private</dt><dd>No students appear in the lessons, and we do not post their names, voices or pictures.</dd></div>
-<div><dt>You sign up, not your child</dt><dd>The sign-up is optional, for parents who want course news. We ask only for your email and your child's grade group, and delete them when the program ends.</dd></div>
-<div><dt>Live sessions may follow</dt><dd>If the course goes well, we may add live online sessions. We will tell you who runs them and how they work before you decide.</dd></div>
+<div><dt>You sign up, not your child</dt><dd>We ask for your name and email, and your child's first name and grade. We use them to run the course and to email you about it and the live sessions.</dd></div>
+<div><dt>Kept private</dt><dd>Only the people running the program see sign-ups, and we delete them when it ends. This site has no ads, and we do not track visitors.</dd></div>
+<div><dt>Quizzes stay on your device</dt><dd>Quiz answers, scores and the name on the certificate are never sent to us.</dd></div>
+<div><dt>Live sessions come next</dt><dd>We will tell you who runs them and how they work before you decide.</dd></div>
 </dl></div></section>
 
 <section id="questions"><div class="in faq">
 <h2>Questions</h2>
 <div>
 <details open><summary>What does my child need?</summary><p>A phone, tablet or computer with sound, and an internet connection.</p></details>
-<details><summary>Do the lessons go in order?</summary><p>They work best in order, but each one teaches its own habit, so your child can start anywhere.</p></details>
-<details><summary>Do we have to know about computers?</summary><p>No. The lessons use everyday examples from games, group chats and family messages, in plain words.</p></details>
-<details><summary>What if my child has already been scammed?</summary><p>The lessons are for them too. Being fooled is normal, because scams are built to fool people. If money or an account is involved, you can report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p></details>
+<details><summary>What if my child does not pass?</summary><p>They see a clue for each question they missed, and can watch the video again and retake the quiz as many times as they need.</p></details>
+<details><summary>Do we have to know about computers?</summary><p>No. The courses use everyday examples from games, group chats and family messages, in plain words.</p></details>
+<details><summary>What if my child has already been scammed?</summary><p>The courses are for them too. Being fooled is normal, because scams are built to fool people. If money or an account is involved, you can report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p></details>
 </div></div></section>
 
 <section class="blue" id="signup"><div class="in">
-<h2>Hear when the course opens</h2>
-<p class="lead">Parents and guardians can sign up for news about the lessons and any live sessions that follow.</p>
-<div class="act" id="open" hidden><a class="btn" id="form" href="#signup">Sign up for news</a></div>
-<p class="open" id="soon">Sign-ups open soon</p>
-<p class="when" data-start>The course is coming soon</p>
+<h2>Ready to outsmart a scam?</h2>
+<p class="lead">A parent or guardian signs up first. Then the student can start right away.</p>
+<div class="act go"><a class="btn" href="course.html" hidden>Sign up for a course</a><span class="open">Sign-ups open soon</span></div>
 </div></section>
 </main>
 
@@ -208,23 +207,15 @@ footer p{color:var(--soft)}
 <a id="mail" hidden></a><a id="insta" hidden>Instagram</a>
 <p>A free program from Georgia, US</p></div></footer>
 
+<script src="courses.js"></script>
 <script>
 // Fill these in when they are ready. Anything left empty stays off the page.
 const site = {
-  signupForm: "",  // link to the parent sign-up form
-  courseNews: "The course is coming soon",
+  courseNews: "",  // a line for the top of the page; empty shows "coming soon" or "open now"
   email: "",       // contact address for families
   instagram: ""    // full link to the Instagram account
 };
 
-// One entry per lesson, in order: the title, then the video link.
-// Without a link, the lesson shows as "Coming soon".
-const young = [
-  ["Too good to be true", ""], ["Who is really asking?", ""], ["Scam Squad: shut it down", ""]
-];
-const older = [
-  ["How scams push your buttons", ""], ["Fake messages, faces and voices", ""], ["Shut it down and pass it on", ""]
-];
 const messages = [
   ["Star Coin Rewards", "You have been picked! Get 10,000 free coins. Log in within 5 minutes or lose them.", true, "A big prize and a big hurry are both there to stop you from thinking."],
   ["Mom", "Practice ends at 5 today, not 5:30. I will be at the usual door.", false, "It asks for nothing secret, has no link and fits your day. If a plan ever feels odd, call and check."],
@@ -235,13 +226,8 @@ const messages = [
 ];
 
 const $ = id => document.getElementById(id);
-const list = rows => rows.map(([title, video], i) =>
-  `<li><span>Lesson ${i + 1}</span><div><strong>${title}</strong>${video ? `<a href="${video}">Watch the lesson</a>` : "Coming soon"}</div></li>`).join("");
-$("g1").innerHTML = list(young);
-$("g2").innerHTML = list(older);
-
-if (site.signupForm) { $("form").href = site.signupForm; $("open").hidden = false; $("soon").hidden = true; }
-if (site.courseNews) document.querySelectorAll("[data-start]").forEach(e => e.textContent = site.courseNews);
+if (program.open) document.querySelectorAll(".go").forEach(g => { g.children[0].hidden = false; g.children[1].hidden = true; });
+document.querySelectorAll("[data-start]").forEach(e => { e.textContent = site.courseNews || (program.open ? "The courses are open now" : "The courses are coming soon"); });
 if (site.email) { $("mail").href = "mailto:" + site.email; $("mail").textContent = site.email; $("mail").hidden = false; }
 if (site.instagram) { $("insta").href = site.instagram; $("insta").hidden = false; }
 
