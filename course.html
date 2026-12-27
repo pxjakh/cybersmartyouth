@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CyberSmart Youth course</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='46' fill='%231f3fe0'/%3E%3Cg transform='translate(0 -3)'%3E%3Cpath d='M66 84V58a34 34 0 0 1 68 0V84' fill='none' stroke='%23fff' stroke-width='18' stroke-linecap='round'/%3E%3Cpath d='M54 76H146Q172 76 172 102V136Q172 162 146 162H98L66 188Q60 192 60 184V162H54Q28 162 28 136V102Q28 76 54 76Z' fill='%23ffc9dd'/%3E%3Ccircle cx='100' cy='110' r='14' fill='%23101a4d'/%3E%3Cpath d='M100 112V138' stroke='%23101a4d' stroke-width='13' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Course page for CyberSmart Youth. A parent signs up, then the student takes a first quiz, watches a video, takes a final quiz and gets a certificate with their name after scoring 80 percent. Blue and pink step-by-step page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -19,7 +20,7 @@ h1{font-size:clamp(30px,5vw,42px)}h2{font-size:28px}p{margin:0}
 .wrap{max-width:820px;margin:auto}
 header{background:var(--blue);color:#fff;padding:14px max(5vw,16px) 22px}
 header .top{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:700;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.logo{font-size:23px;font-weight:700;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}.logo svg{height:34px;width:auto;flex:none}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 0;padding:0;font-size:14px;font-weight:600}
 .steps li{border-top:6px solid #ffffff55;padding-top:6px}
 .steps .done{border-color:#ffc9dd}.steps .now{border-color:#fff}
@@ -61,7 +62,7 @@ canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 
 </head>
 <body>
 <header><div class="wrap">
-<div class="top"><a class="logo" href="index.html">CyberSmart Youth</a><button class="plain" id="restart" type="button" hidden>Start over</button></div>
+<div class="top"><a class="logo" href="index.html"><svg viewBox="28 14 144 178" aria-hidden="true"><path d="M66 84V58a34 34 0 0 1 68 0V84" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M54 76H146Q172 76 172 102V136Q172 162 146 162H98L66 188Q60 192 60 184V162H54Q28 162 28 136V102Q28 76 54 76Z" fill="#ffc9dd"/><circle cx="100" cy="110" r="14" fill="#101a4d"/><path d="M100 112V138" stroke="#101a4d" stroke-width="13" stroke-linecap="round"/></svg>CyberSmart Youth</a><button class="plain" id="restart" type="button" hidden>Start over</button></div>
 <ol class="steps" id="steps"></ol>
 </div></header>
 <div class="note" id="practice" hidden><div class="wrap">Test version. The course is not open yet, so please do not sign up for real. The video is still to come.</div></div>
@@ -240,11 +241,14 @@ function paint(c, name) {
   x.fillStyle = "#ffc9dd"; x.fillRect(300, 620, W - 600, 8);
   text(`for completing ${course().title}`, 705, "600 40px Figtree, sans-serif", "#101a4d");
   text(`${course().name}, passed with ${state.score}%`, 768, "600 40px Figtree, sans-serif", "#101a4d");
-  text(state.date, 985, "600 36px Figtree, sans-serif", "#444d80");
-  // Badge: a shield with a check mark
-  x.save(); x.translate(W / 2, 868);
-  x.fillStyle = "#1f3fe0"; x.beginPath(); x.moveTo(0, -62); x.lineTo(54, -42); x.lineTo(54, 4); x.quadraticCurveTo(50, 46, 0, 66); x.quadraticCurveTo(-50, 46, -54, 4); x.lineTo(-54, -42); x.closePath(); x.fill();
-  x.strokeStyle = "#ffffff"; x.lineWidth = 13; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(-24, 0); x.lineTo(-6, 20); x.lineTo(27, -20); x.stroke();
+  text(state.date, 1010, "600 36px Figtree, sans-serif", "#444d80");
+  // Logo: a padlock shaped like a chat message. The loop is blue here because the certificate is white.
+  x.save(); x.translate(W / 2 - 80, 791); x.scale(.8, .8); x.lineCap = "round";
+  const line = (d, color, width) => { x.strokeStyle = color; x.lineWidth = width; x.stroke(new Path2D(d)); };
+  line("M66 84V58a34 34 0 0 1 68 0V84", "#1f3fe0", 18);
+  x.fillStyle = "#ffc9dd"; x.fill(new Path2D("M54 76H146Q172 76 172 102V136Q172 162 146 162H98L66 188Q60 192 60 184V162H54Q28 162 28 136V102Q28 76 54 76Z"));
+  x.fillStyle = "#101a4d"; x.beginPath(); x.arc(100, 110, 14, 0, 7); x.fill();
+  line("M100 112V138", "#101a4d", 13);
   x.restore();
 }
 
