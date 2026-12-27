@@ -14,7 +14,7 @@ In `courses.js`:
 2. Check the questions. The right answer is always the second item in the list.
 3. Set up sign-ups, as below.
 4. Paste the Google Form link for live sessions beside `liveForm`.
-5. Change `open` to `true`.
+5. Change `open` to `true` for each course that is ready. The other one stays "Coming soon" and cannot be signed up for.
 
 ## Saving sign-ups
 

@@ -159,8 +159,8 @@ footer p{color:var(--soft)}
 <h2>Pick your course</h2>
 <p class="lead">Each course takes about 30 minutes: two quizzes and one video of 10 to 15 minutes.</p>
 <div class="two">
-<div class="grp"><p class="who">Grades 3 to 5</p><h3>Be the Boss of Your Info</h3><ul><li>What a scam is</li><li>What to keep private and what is okay to share</li><li>Strong passwords</li><li>When to ask an adult first</li><li>Picking your safety team</li></ul><p class="go"><a class="btn" href="course.html#grades-3-5" hidden>Start the course</a><span class="open">Coming soon</span></p></div>
-<div class="grp b"><p class="who">Grades 6 to 8</p><h3>Lock Down Your Digital Life</h3><ul><li>What scammers want</li><li>Your digital footprint</li><li>Locking your accounts</li><li>Apps and permissions</li><li>Your own privacy checkup</li></ul><p class="go"><a class="btn" href="course.html#grades-6-8" hidden>Start the course</a><span class="open">Coming soon</span></p></div>
+<div class="grp"><p class="who">Grades 3 to 5</p><h3>Be the Boss of Your Info</h3><ul><li>What a scam is</li><li>What to keep private and what is okay to share</li><li>Strong passwords</li><li>When to ask an adult first</li><li>Picking your safety team</li></ul><p class="go" data-course="3-5"><a class="btn" href="course.html#grades-3-5" hidden>Start the course</a><span class="open">Coming soon</span></p></div>
+<div class="grp b"><p class="who">Grades 6 to 8</p><h3>Lock Down Your Digital Life</h3><ul><li>What scammers want</li><li>Your digital footprint</li><li>Locking your accounts</li><li>Apps and permissions</li><li>Your own privacy checkup</li></ul><p class="go" data-course="6-8"><a class="btn" href="course.html#grades-6-8" hidden>Start the course</a><span class="open">Coming soon</span></p></div>
 </div></div></section>
 
 <section><div class="in">
@@ -226,8 +226,14 @@ const messages = [
 ];
 
 const $ = id => document.getElementById(id);
-if (program.open) document.querySelectorAll(".go").forEach(g => { g.children[0].hidden = false; g.children[1].hidden = true; });
-document.querySelectorAll("[data-start]").forEach(e => { e.textContent = site.courseNews || (program.open ? "The courses are open now" : "The courses are coming soon"); });
+const ready = Object.keys(courses).filter(k => courses[k].open);
+document.querySelectorAll(".go").forEach(g => {
+  const on = g.dataset.course ? ready.includes(g.dataset.course) : ready.length > 0;
+  g.children[0].hidden = !on; g.children[1].hidden = on;
+});
+const news = !ready.length ? "The courses are coming soon" : ready.length === Object.keys(courses).length ? "The courses are open now"
+  : `The ${courses[ready[0]].name.toLowerCase()} course is open now`;
+document.querySelectorAll("[data-start]").forEach(e => { e.textContent = site.courseNews || news; });
 if (site.email) { $("mail").href = "mailto:" + site.email; $("mail").textContent = site.email; $("mail").hidden = false; }
 if (site.instagram) { $("insta").href = site.instagram; $("insta").hidden = false; }
 

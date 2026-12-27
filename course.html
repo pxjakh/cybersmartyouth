@@ -65,7 +65,7 @@ canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 
 <div class="top"><a class="logo" href="index.html"><svg viewBox="28 14 144 178" aria-hidden="true"><path d="M66 84V58a34 34 0 0 1 68 0V84" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M54 76H146Q172 76 172 102V136Q172 162 146 162H98L66 188Q60 192 60 184V162H54Q28 162 28 136V102Q28 76 54 76Z" fill="#ffc9dd"/><circle cx="100" cy="110" r="14" fill="#101a4d"/><path d="M100 112V138" stroke="#101a4d" stroke-width="13" stroke-linecap="round"/></svg>CyberSmart Youth</a><button class="plain" id="restart" type="button" hidden>Start over</button></div>
 <ol class="steps" id="steps"></ol>
 </div></header>
-<div class="note" id="practice" hidden><div class="wrap">Test version. The course is not open yet, so please do not sign up for real. The video is still to come.</div></div>
+<div class="note" id="practice" hidden><div class="wrap">Test version. The course is not open yet, so please do not sign up for real.</div></div>
 <main><div class="wrap" id="view"></div></main>
 <noscript><p>This course needs JavaScript turned on.</p></noscript>
 <script src="courses.js"></script>
@@ -75,7 +75,12 @@ const KEY = "cybersmart-course";
 const steps = ["Sign up", "First quiz", "Video", "Final quiz", "Certificate"];
 const view = document.getElementById("view");
 const $ = id => document.getElementById(id);
-const practice = !program.signup.action || !program.signup.email;
+// Add ?test to the address to try every course without sending a sign-up.
+const test = location.search === "?test";
+const practice = test || !program.signup.action || !program.signup.email;
+const anyOpen = Object.values(courses).some(c => c.open);
+// Before any course opens, both can be tested. After that, only open courses take sign-ups.
+const allowed = c => test || !anyOpen || c.open;
 // These must match the choices on the Google Form exactly, or Google rejects the sign-up.
 const gradeNames = { 3: "3rd", 4: "4th", 5: "5th", 6: "6th", 7: "7th", 8: "8th" };
 const confirmText = "I am this student\u2019s parent or legal guardian and I am 18 or older.";
@@ -104,10 +109,13 @@ function show(html) {
 
 function signup() {
   const wanted = courses[location.hash.replace("#grades-", "")];
-  const grades = (wanted ? [wanted] : Object.values(courses)).flatMap(c => c.grades);
+  if (wanted && !allowed(wanted)) return show(`<div class="card"><h1>${esc(wanted.title)} is coming soon</h1><p>The course for ${esc(wanted.name.toLowerCase())} is not open yet.</p><a class="btn" href="index.html#courses">See the courses</a></div>`);
+  const list = wanted ? [wanted] : Object.values(courses).filter(allowed);
+  const later = Object.values(courses).filter(c => !allowed(c)).map(c => ` The course for ${esc(c.name.toLowerCase())} is coming soon.`).join("");
+  const grades = list.flatMap(c => c.grades);
   show(`<form class="card" id="form">
     <h1>Parents, sign your child up</h1>
-    <p>The course is free and takes about 30 minutes. A parent or guardian fills this in, then the student takes over.</p>
+    <p>The course is free and takes about 30 minutes. A parent or guardian fills this in, then the student takes over.${wanted ? "" : later}</p>
     <fieldset><legend>Parent or guardian</legend><div class="pair">
       <label>Your name<input id="parent" autocomplete="name" maxlength="80" required></label>
       <label>Your email<input id="email" type="email" autocomplete="email" maxlength="120" required></label></div></fieldset>
@@ -252,7 +260,7 @@ function paint(c, name) {
   x.restore();
 }
 
-$("practice").hidden = program.open && !practice;
+$("practice").hidden = anyOpen && !practice;
 $("restart").onclick = () => { try { localStorage.removeItem(KEY); } catch {} state = { step: 0 }; draw(); };
 addEventListener("hashchange", () => { if (!state.step) draw(); });
 load();

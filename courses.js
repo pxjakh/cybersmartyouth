@@ -1,8 +1,5 @@
 // Everything you are likely to change about the courses is in this file.
 const program = {
-  // Change to true when the videos, quizzes and sign-up are ready. The home page then links to the courses.
-  open: false,
-
   // Where sign-ups go: a private Google Form. Each "entry" number is one question on that form.
   // While "action" or "email" is empty, the course runs in practice mode and sends nothing. See README.md.
   signup: {
@@ -26,9 +23,10 @@ const program = {
 const courses = {
   "3-5": {
     title: "Be the Boss of Your Info",
+    open: false,  // change to true to open this course to families
     name: "Grades 3 to 5",
     grades: [3, 4, 5],
-    video: "",  // the YouTube video id, for example "dQw4w9WgXcQ"
+    video: "a2vIopZJviQ",  // the YouTube video id, the part after youtu.be/ in its link
     first: [
       ["What is a scam?", "A trick to get something from you", "A hard level in a game", "A kind of computer", "A scammer wants your money, your account or your information."],
       ["Which one should you keep private online?", "Your home address", "Your favorite animal", "A joke you like", "Your address could help a stranger find you."],
@@ -51,6 +49,7 @@ const courses = {
   },
   "6-8": {
     title: "Lock Down Your Digital Life",
+    open: false,
     name: "Grades 6 to 8",
     grades: [6, 7, 8],
     video: "",
