@@ -8,7 +8,7 @@ const program = {
   signup: {
     action: "https://docs.google.com/forms/d/e/1FAIpQLSdj6MsqWkPLedlJ3fbwbfTLQSyapd5M0E5LD4QZhPFGmlNfkg/formResponse",
     parent: "entry.1025829595",
-    email: "",
+    email: "entry.1880529609",
     student: "entry.1328055742",
     grade: "entry.1569263835",
     confirm: "entry.1452689032",

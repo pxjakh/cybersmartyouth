@@ -64,7 +64,7 @@ canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 
 <div class="top"><a class="logo" href="index.html">CyberSmart Youth</a><button class="plain" id="restart" type="button" hidden>Start over</button></div>
 <ol class="steps" id="steps"></ol>
 </div></header>
-<div class="note" id="practice" hidden><div class="wrap">Practice version. Nothing you type here is sent anywhere. The questions are drafts, and the video is still to come.</div></div>
+<div class="note" id="practice" hidden><div class="wrap">Test version. The course is not open yet, so please do not sign up for real. The questions are drafts, and the video is still to come.</div></div>
 <main><div class="wrap" id="view"></div></main>
 <noscript><p>This course needs JavaScript turned on.</p></noscript>
 <script src="courses.js"></script>
@@ -248,7 +248,7 @@ function paint(c, name) {
   x.restore();
 }
 
-$("practice").hidden = !practice;
+$("practice").hidden = program.open && !practice;
 $("restart").onclick = () => { try { localStorage.removeItem(KEY); } catch {} state = { step: 0 }; draw(); };
 addEventListener("hashchange", () => { if (!state.step) draw(); });
 load();
