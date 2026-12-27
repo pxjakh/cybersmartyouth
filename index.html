@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberSmart Youth</title>
+<meta name="claude:search" content="Website for CyberSmart Youth, a free live online program that teaches grades 3 to 8 to spot and stop scams. Visitors can play a short real-or-trick message game, see the ten-week class list, and read what parents need to know before signing up. Bright blue and pink illustrated landing page with a phone caught on a fishing hook.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free live online classes that teach 3rd to 8th graders how to spot, check and stop scams, including ones made with AI.">
+<meta property="og:title" content="CyberSmart Youth">
+<meta property="og:description" content="Free live online classes that teach 3rd to 8th graders how to spot, check and stop scams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3fe0'/%3E%3Cpath d='M19 5v14a6 6 0 0 1-12 0l4 3' fill='none' stroke='%23ffc9dd' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1238);--ink:light-dark(#101a4d,#eef0ff);--soft:light-dark(#444d80,#bcc4f2);
+--blue:light-dark(#1f3fe0,#1a33b8);--pink:light-dark(#ffc9dd,#471f4c);--pinkink:light-dark(#101a4d,#ffe3ee);
+--hot:#d92b12;--line:light-dark(#cdd3f5,#303a78);--card:light-dark(#ffffff,#18204f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,52px);font-weight:700}
+h2{font-size:clamp(32px,4vw,44px);font-weight:700}
+h3{font-size:23px;font-weight:600}
+p{margin:0;max-width:62ch}a{color:inherit}
+section,header,footer{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:19px;margin-top:14px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:14px;background:var(--hot);color:#fff;font:700 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:10px;background:#fff;color:#101a4d;padding:10px;z-index:9}
+
+header{background:var(--blue);color:#fff;padding-top:18px;padding-bottom:0;overflow:hidden}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.logo{font-size:24px;font-weight:700;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero svg{display:block;width:100%;height:auto;overflow:visible}
+.hero .txt{padding-block:36px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn.alt{background:#fff;color:#1f3fe0}
+.when{margin-top:18px;font-weight:600}
+
+.pink{background:var(--pink);color:var(--pinkink)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.msg{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.from{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.from span:last-child{color:var(--soft);font-weight:600;white-space:nowrap}
+.bub{background:light-dark(#e6eaff,#2a3570);border-radius:20px 20px 20px 5px;padding:16px 20px;margin:14px 0 18px;font-size:20px;line-height:1.4;min-height:116px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick .ok{background:var(--blue)}
+.say{min-height:132px;margin-top:18px}.say b{display:block;font:600 22px Fredoka,sans-serif}
+.say button{margin-top:12px}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:34px}
+.three svg{width:96px;height:96px;display:block;margin-bottom:14px}
+.three p{margin-top:8px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:32px}
+.grp{border-radius:26px;padding:clamp(20px,3vw,34px);background:#fff;color:#101a4d}
+.grp.b{background:#ffc9dd}
+.grp ol{list-style:none;margin:18px 0 0;padding:0}
+.grp li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:2px solid #101a4d22}
+.grp li>span{font:600 17px/1.5 Fredoka,sans-serif;color:#1f3fe0}
+.grp.b li>span{color:#a81c08}
+.grp strong{display:block;font-size:18px}
+.blue{background:var(--blue);color:#fff}
+
+.hour{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}
+.hour li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px;align-items:center}
+.track{height:30px;border-radius:9px;background:light-dark(#e6eaff,#1d2760);position:relative}
+.track i{position:absolute;inset-block:0;border-radius:9px;background:var(--blue)}
+:root .track i{background:light-dark(#1f3fe0,#7f95ff)}
+.hour .big i{background:light-dark(#d92b12,#ff7d68)}
+
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin:32px 0 0}
+.rules dt{font:600 21px/1.2 Fredoka,sans-serif}.rules dd{margin:6px 0 0}
+details{border-top:2px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0}
+details p{padding-bottom:16px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:36px}
+#signup{text-align:center}#signup p{margin-inline:auto}#signup .act{justify-content:center}
+.open{display:inline-block;margin-top:26px;padding:12px 24px;border:2px dashed currentColor;border-radius:14px;font-weight:700}
+footer{padding-block:26px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+footer p{color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:860px){.play,.faq{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-block:20px 0}
+.three,.rules{grid-template-columns:minmax(0,1fr)}nav{column-gap:18px}.logo{width:100%}.hour li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="in">
+<nav aria-label="Main">
+<a class="logo" href="#top" id="top">CyberSmart Youth</a>
+<a href="#classes">Classes</a><a href="#parents">For parents</a><a href="#questions">Questions</a><a href="#signup">Sign up</a>
+</nav>
+<div class="hero">
+<div class="txt">
+<h1>Outsmart scams in the age of AI</h1>
+<p class="lead">Free live online classes for grades 3 to 8. Kids learn to spot a trick, check it and shut it down, through games and quick yes or no votes led by teens.</p>
+<div class="act"><a class="btn" href="#try">Try to spot a scam</a><a class="btn alt" href="#signup">Sign up</a></div>
+<p class="when" data-start>Sundays, 6 to 6:45 PM Eastern, starting February 7, 2027</p>
+</div>
+<svg viewBox="0 0 620 620" role="img" aria-label="A phone showing a fake prize message caught on a fishing hook, with its three warning signs labeled">
+<defs><clipPath id="ph"><rect x="172" y="112" width="300" height="560" rx="30"/></clipPath>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0f6"/><stop offset="1" stop-color="#ffc9dd"/></linearGradient>
+<linearGradient id="mt" x1="0" x2="1"><stop stop-color="#f4f6ff"/><stop offset="1" stop-color="#a9b5ee"/></linearGradient></defs>
+<circle cx="330" cy="370" r="292" fill="#3a59f2"/><circle cx="330" cy="370" r="222" fill="#5470fa"/>
+<g transform="rotate(-6 322 400)">
+<rect x="176" y="112" width="324" height="600" rx="46" fill="#0a1140"/>
+<rect x="156" y="96" width="332" height="600" rx="46" fill="#18236b"/>
+<g clip-path="url(#ph)"><rect x="172" y="112" width="300" height="560" fill="url(#sc)"/>
+<path d="M472 112v560H330z" fill="#fff" opacity=".28"/>
+<rect x="192" y="166" width="168" height="44" rx="20" fill="#fff"/><rect x="210" y="183" width="120" height="10" rx="5" fill="#c4cbf0"/>
+<rect x="296" y="224" width="156" height="44" rx="20" fill="#1f3fe0"/><rect x="314" y="241" width="104" height="10" rx="5" fill="#a9b7ff"/>
+<rect x="192" y="540" width="260" height="46" rx="23" fill="#fff"/></g>
+<rect x="282" y="122" width="80" height="18" rx="9" fill="#0a1140"/></g>
+<g transform="rotate(4 320 390)"><path d="M112 312q0-26 26-26h372q26 0 26 26v150q0 26-26 26H190l-52 40 8-40h-8q-26 0-26-26z" fill="#0a1140" opacity=".35" transform="translate(10 14)"/>
+<path d="M112 312q0-26 26-26h372q26 0 26 26v150q0 26-26 26H190l-52 40 8-40h-8q-26 0-26-26z" fill="#fff"/>
+<g fill="#101a4d" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="27"><text x="140" y="342">You won 10,000 coins!</text><text x="140" y="390">Only 5 minutes left.</text><text x="140" y="438">Log in here to claim.</text></g></g>
+<g transform="translate(54 -4)"><path d="M462 4V196" stroke="#fff" stroke-width="3"/>
+<path d="M462 206V322a42 42 0 0 1-84 0V300" fill="none" stroke="#0a1140" stroke-width="15" stroke-linecap="round" opacity=".28" transform="translate(6 8)"/>
+<circle cx="462" cy="200" r="13" fill="none" stroke="url(#mt)" stroke-width="7"/>
+<path d="M462.1 214V322a42 42 0 0 1-84 0V296l24 24" fill="none" stroke="#7685cf" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460 214V322a40 40 0 0 1-80 0V298" fill="none" stroke="#f4f6ff" stroke-width="6" stroke-linecap="round"/></g>
+<g font-family="Fredoka,sans-serif" font-weight="600" font-size="25" fill="#fff" text-anchor="middle">
+<g transform="rotate(-7 130 236)"><rect x="4" y="208" width="256" height="50" rx="12" fill="#d92b12"/><text x="132" y="242">Too good to be true</text></g>
+<g transform="rotate(5 530 420)"><rect x="462" y="398" width="146" height="50" rx="12" fill="#d92b12"/><text x="535" y="432">Big hurry</text></g>
+<g transform="rotate(-3 400 536)"><rect x="290" y="506" width="230" height="50" rx="12" fill="#d92b12"/><text x="405" y="540">Wants your login</text></g></g>
+</svg>
+</div></div>
+</header>
+
+<main id="main">
+<section class="pink" id="try"><div class="in play">
+<div><h2>Real or a trick?</h2>
+<p class="lead">Six messages, all made up. Decide what you would do with each one, then see the clue.</p>
+<p class="lead" id="score" aria-live="polite"></p></div>
+<div class="msg">
+<div class="from"><span id="who"></span><span id="num"></span></div>
+<div class="bub" id="text"></div>
+<div class="pick" id="pick"><button id="trick" type="button">It's a trick</button><button id="real" class="ok" type="button">Looks real</button></div>
+<div class="say" id="say" aria-live="polite"></div>
+</div></div></section>
+
+<section><div class="in">
+<h2>Three habits that work on any scam</h2>
+<div class="three">
+<div><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#ffc9dd"/><path d="M58 58l20 20" stroke="#101a4d" stroke-width="11" stroke-linecap="round"/><circle cx="42" cy="42" r="23" fill="#fff" stroke="#1f3fe0" stroke-width="8"/><path d="M42 30v14M42 53v.1" stroke="#d92b12" stroke-width="7" stroke-linecap="round"/></svg>
+<h3>Recognize it</h3><p>Notice the push. Scams use hurry, prizes, fear or a bossy voice to stop you from thinking.</p></div>
+<div><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#1f3fe0"/><path d="M18 30h40q8 0 8 8v14q0 8-8 8H36L24 70V60h-6z" fill="#fff"/><path d="M29 45l8 8 15-16" fill="none" stroke="#d92b12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 66h12q8 0 8-8V48" fill="none" stroke="#ffc9dd" stroke-width="6" stroke-linecap="round"/></svg>
+<h3>Verify it</h3><p>Check another way. Call the person on a number you already know, or ask a trusted adult.</p></div>
+<div><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#d92b12"/><path d="M36 20h24l16 16v24L60 76H36L20 60V36z" fill="#fff"/><path d="M36 48h24" stroke="#101a4d" stroke-width="9" stroke-linecap="round"/></svg>
+<h3>Shut it down</h3><p>Stop, block and tell someone. Being fooled is normal, so nobody gets in trouble for asking.</p></div>
+</div></div></section>
+
+<section class="blue" id="classes"><div class="in">
+<h2>Ten weeks, two age groups</h2>
+<p class="lead">Each group has five live classes, one every two weeks. The groups take turns, so each class fits its age. All classes are on Sundays, 6 to 6:45 PM Eastern.</p>
+<div class="two">
+<div class="grp"><h3>Grades 3 to 5</h3><p>Sorting games and short scam stories</p><ol id="g1"></ol></div>
+<div class="grp b"><h3>Grades 6 to 8</h3><p>Taking scams apart to see how they work</p><ol id="g2"></ol></div>
+</div></div></section>
+
+<section><div class="in">
+<h2>What happens in a class</h2>
+<p class="lead">Classes are 45 minutes on Google Meet, and about half of that is games. Students vote by raising a hand in Google Meet for yes, so nobody has to speak.</p>
+<ul class="hour" id="hour"></ul>
+</div></section>
+
+<section class="pink" id="parents"><div class="in">
+<h2>For parents</h2>
+<p class="lead">Two teen hosts in Georgia run the classes.</p>
+<dl class="rules">
+<div><dt>It is free</dt><dd>There is nothing to buy, and we do not take donations.</dd></div>
+<div><dt>Run by teens</dt><dd>Teens host and teach every class, and no adult runs the call. You are welcome to sit in on any class. Student cameras and microphones stay off. There are no private chats or one-to-one calls.</dd></div>
+<div><dt>Under 13? Join with a parent</dt><dd>Children under 13 join on a parent's device and account, with the parent nearby.</dd></div>
+<div><dt>Nothing is recorded</dt><dd>We do not record classes or post students' names, voices or pictures.</dd></div>
+<div><dt>You sign up, not your child</dt><dd>We ask for your name and email, plus your child's first name and grade. We use them to run the class and delete them when the program ends.</dd></div>
+<div><dt>Not scary</dt><dd>Every example is made up and right for the age group. We never ask students for passwords, usernames or private stories.</dd></div>
+</dl></div></section>
+
+<section id="questions"><div class="in faq">
+<h2>Questions</h2>
+<div>
+<details open><summary>What does my child need?</summary><p>A computer or tablet with sound, an internet connection and 45 minutes every two weeks. No camera or microphone is needed, because students answer by raising a hand on screen.</p></details>
+<details><summary>What if we miss a class?</summary><p>Come to the next one. Each class teaches its own habit, so your child can pick up from there.</p></details>
+<details><summary>Do we have to know about computers?</summary><p>No. The classes use everyday examples from games, group chats and family messages, in plain words.</p></details>
+<details><summary>What if my child has already been scammed?</summary><p>They are welcome, and they will not be asked to share the story. If money or an account is involved, you can report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p></details>
+</div></div></section>
+
+<section class="blue" id="signup"><div class="in">
+<h2>Save your child a place</h2>
+<p class="lead">A parent or guardian fills in the form. It is open to any student in grades 3 to 8.</p>
+<div class="act" id="open" hidden><a class="btn" id="form" href="#signup">Open the parent sign-up form</a></div>
+<p class="open" id="soon">Sign-ups open soon</p>
+<p class="when" data-start>Sundays, 6 to 6:45 PM Eastern, starting February 7, 2027</p>
+</div></section>
+</main>
+
+<footer><div class="in"><span class="logo">CyberSmart Youth</span>
+<a id="mail" hidden></a><a id="insta" hidden>Instagram</a>
+<p>A free program from Georgia, US</p></div></footer>
+
+<script>
+// Fill these in when they are ready. Anything left empty stays off the page.
+const site = {
+  signupForm: "",  // link to the parent sign-up form
+  startDate: "Sundays, 6 to 6:45 PM Eastern, starting February 7, 2027",
+  email: "",       // contact address for families
+  instagram: ""    // full link to the Instagram account
+};
+
+// One date per class, in order. All are Sundays in 2027.
+const youngDates = ["Feb 7", "Feb 21", "March 7", "March 21", "April 4"];
+const olderDates = ["Feb 14", "Feb 28", "March 14", "March 28", "April 11"];
+
+const young = [
+  ["Too good to be true", "Why free prizes and game money are common bait"],
+  ["Who is really asking?", "How people online pretend to be a friend or a game company"],
+  ["Keep your secrets safe", "Which facts are private, and why passwords stay secret"],
+  ["Real or made by AI?", "How AI makes pictures, voices and messages that seem real"],
+  ["Scam Squad finale", "Solve scam stories together using all three habits"]
+];
+const older = [
+  ["How scams push your buttons", "Four pressure tactics: urgency, reward, fear and authority"],
+  ["Phishing and hacked friends", "How to check the sender, the link and the request"],
+  ["Game, shopping and account traps", "How fake currency, cheats and shops steal accounts or money"],
+  ["Deepfakes and cloned voices", "Why a face or a voice is no longer proof"],
+  ["Shut it down and pass it on", "What to do in the first 10 minutes after a mistake"]
+];
+const parts = [
+  ["Welcome, class rules and a practice vote", 0, 4], ["Quick votes on last time's habit", 4, 8],
+  ["See how the trick works", 8, 16], ["Vote game: real or trick", 16, 29, "big"],
+  ["Hosts act out a scam story, and students vote", 29, 39, "big"], ["One habit and a home task", 39, 45]
+];
+const messages = [
+  ["Star Coin Rewards", "You have been picked! Get 10,000 free coins. Log in within 5 minutes or lose them.", true, "A big prize and a big hurry are both there to stop you from thinking."],
+  ["Mom", "Practice ends at 5 today, not 5:30. I will be at the usual door.", false, "It asks for nothing secret, has no link and fits your day. If a plan ever feels odd, call and check."],
+  ["Maya from class", "omg vote for me in this contest!! you just have to sign in here so it counts", true, "Maya's account may have been taken over. Ask her in person or call before you tap anything."],
+  ["Game Support", "We found a problem with your account. Reply with your password so we can fix it.", true, "Real support teams do not need your password. Keep it secret and show an adult."],
+  ["City Library", "The book you reserved is ready. Pick it up at the front desk by Friday.", false, "You asked for the book, and there is no link, payment or password. You can check at the desk."],
+  ["Voice message from Grandpa", "It's me. I'm in trouble and need gift cards right now. Please don't tell anyone.", true, "AI can copy a voice. Hang up, call Grandpa on the number you know, and tell an adult."]
+];
+
+const $ = id => document.getElementById(id);
+const list = (rows, dates) => rows.map(([t, d], i) =>
+  `<li><span>${dates[i]}</span><div><strong>${t}</strong>${d}</div></li>`).join("");
+$("g1").innerHTML = list(young, youngDates);
+$("g2").innerHTML = list(older, olderDates);
+$("hour").innerHTML = parts.map(([t, a, b, c]) =>
+  `<li class="${c || ""}"><span><b>${t}</b>, ${b - a}&nbsp;minutes</span><div class="track"><i style="left:${a / 45 * 100}%;width:${(b - a) / 45 * 100}%"></i></div></li>`).join("");
+
+if (site.signupForm) { $("form").href = site.signupForm; $("open").hidden = false; $("soon").hidden = true; }
+if (site.startDate) document.querySelectorAll("[data-start]").forEach(e => e.textContent = site.startDate);
+if (site.email) { $("mail").href = "mailto:" + site.email; $("mail").textContent = site.email; $("mail").hidden = false; }
+if (site.instagram) { $("insta").href = site.instagram; $("insta").hidden = false; }
+
+let at = 0, right = 0;
+function show() {
+  const [who, text] = messages[at];
+  $("who").textContent = who;
+  $("text").textContent = text;
+  $("num").textContent = `${at + 1} of ${messages.length}`;
+  $("pick").hidden = false;
+  $("say").textContent = "Look for a hurry, a prize, a secret or a link.";
+}
+function answer(saidTrick) {
+  const [, , trick, why] = messages[at], ok = saidTrick === trick, last = at === messages.length - 1;
+  if (ok) right++;
+  $("pick").hidden = true;
+  $("say").innerHTML = `<b>${ok ? "Yes" : "Not quite"}. ${trick ? "This is a trick." : "This one looks fine."}</b>${why}<br>`;
+  const next = document.createElement("button");
+  next.type = "button";
+  next.textContent = last ? "Play again" : "Next message";
+  next.onclick = () => {
+    at = last ? 0 : at + 1;
+    if (last) { right = 0; $("score").textContent = ""; }
+    show();
+    $("trick").focus({ preventScroll: true });
+  };
+  $("say").append(next);
+  next.focus({ preventScroll: true });
+  $("score").textContent = last ? `You got ${right} of ${messages.length}. Try it with someone at home.` : `${right} right so far`;
+}
+$("trick").onclick = () => answer(true);
+$("real").onclick = () => answer(false);
+show();
+</script>
+</body>
+</html>
