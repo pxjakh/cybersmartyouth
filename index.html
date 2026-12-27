@@ -185,7 +185,8 @@ footer p{color:var(--soft)}
 <div><dt>Kept private</dt><dd>Only the people running the program see sign-ups, and we delete them when it ends. This site has no ads, and we do not track visitors.</dd></div>
 <div><dt>Quizzes stay on your device</dt><dd>Quiz answers, scores and the name on the certificate are never sent to us.</dd></div>
 <div><dt>Live sessions come next</dt><dd>We will tell you who runs them and how they work before you decide.</dd></div>
-</dl></div></section>
+</dl>
+<p class="lead" style="margin-top:32px" data-mail hidden><b>Questions?</b> Email <a></a>. You can also ask us to change or delete your details.</p></div></section>
 
 <section id="questions"><div class="in faq">
 <h2>Questions</h2>
@@ -204,7 +205,7 @@ footer p{color:var(--soft)}
 </main>
 
 <footer><div class="in"><span class="logo"><svg viewBox="28 14 144 178" aria-hidden="true"><path d="M66 84V58a34 34 0 0 1 68 0V84" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M54 76H146Q172 76 172 102V136Q172 162 146 162H98L66 188Q60 192 60 184V162H54Q28 162 28 136V102Q28 76 54 76Z" fill="#ffc9dd"/><circle cx="100" cy="110" r="14" fill="#101a4d"/><path d="M100 112V138" stroke="#101a4d" stroke-width="13" stroke-linecap="round"/></svg>CyberSmart Youth</span>
-<a id="mail" hidden></a><a id="insta" hidden>Instagram</a>
+<span data-mail hidden><a></a></span><a id="insta" hidden>Instagram</a>
 <p>A free program</p></div></footer>
 
 <script src="courses.js"></script>
@@ -212,7 +213,7 @@ footer p{color:var(--soft)}
 // Fill these in when they are ready. Anything left empty stays off the page.
 const site = {
   courseNews: "",  // a line for the top of the page; empty shows "coming soon" or "open now"
-  email: "",       // contact address for families
+  email: "cybersmartyouth@gmail.com",  // contact address for families
   instagram: ""    // full link to the Instagram account
 };
 
@@ -234,7 +235,7 @@ document.querySelectorAll(".go").forEach(g => {
 const news = !ready.length ? "The courses are coming soon" : ready.length === Object.keys(courses).length ? "The courses are open now"
   : `The ${courses[ready[0]].name.toLowerCase()} course is open now`;
 document.querySelectorAll("[data-start]").forEach(e => { e.textContent = site.courseNews || news; });
-if (site.email) { $("mail").href = "mailto:" + site.email; $("mail").textContent = site.email; $("mail").hidden = false; }
+if (site.email) document.querySelectorAll("[data-mail]").forEach(e => { const a = e.querySelector("a"); a.href = "mailto:" + site.email; a.textContent = site.email; e.hidden = false; });
 if (site.instagram) { $("insta").href = site.instagram; $("insta").hidden = false; }
 
 let at = 0, right = 0;
