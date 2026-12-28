@@ -176,6 +176,7 @@ footer p{color:var(--soft)}
 <div class="live" id="live"><h3>Live sessions</h3>
 <p>Three free classes with the hosts on Google Meet, on Sundays from 6 to 6:45 PM Eastern. You do not have to take a course first, but it is a good place to start.</p>
 <ul><li><b>Grades 3 to 5:</b> <span data-live="3-5"></span></li><li><b>Grades 6 to 8:</b> <span data-live="6-8"></span></li></ul>
+<p style="margin-bottom:16px"><b>Sign up by <span data-by></span>.</b></p>
 <a class="btn" data-form target="_blank" rel="noopener" hidden>Sign up for live sessions</a>
 <p class="fine">A parent or guardian signs up on a Google Form.</p></div>
 </div></section>
@@ -240,6 +241,7 @@ document.querySelectorAll(".go").forEach(g => {
 const news = !ready.length ? "The courses are coming soon" : ready.length === Object.keys(courses).length ? "The courses are open now"
   : `The ${courses[ready[0]].name.toLowerCase()} course is open now`;
 document.querySelectorAll("[data-live]").forEach(e => { e.textContent = courses[e.dataset.live].live; });
+document.querySelectorAll("[data-by]").forEach(e => { e.textContent = program.liveBy; });
 if (program.liveForm) document.querySelectorAll("[data-form]").forEach(a => { a.href = program.liveForm; a.hidden = false; });
 document.querySelectorAll("[data-start]").forEach(e => { e.textContent = site.courseNews || news; });
 if (site.email) document.querySelectorAll("[data-mail]").forEach(e => { const a = e.querySelector("a"); a.href = "mailto:" + site.email; a.textContent = site.email; e.hidden = false; });

@@ -14,6 +14,7 @@ const program = {
 
   // Link to the Google Form for live sessions. It shows after the certificate once it is filled in.
   liveForm: "https://forms.gle/JvWAjDwWP6VHg3Ce7",
+  liveBy: "Sunday, January 31, 2027",  // last day to sign up for live sessions
 
   passMark: 80
 };
