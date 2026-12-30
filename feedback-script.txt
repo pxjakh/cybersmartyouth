@@ -1,0 +1,17 @@
+function doPost(e) {
+  const p = (e && e.parameter) || {};
+  const clean = (value, max) => String(value || "").trim().slice(0, max);
+  const text = clean(p.text, 2000);
+  if (!text) return ContentService.createTextOutput("empty");
+  MailApp.sendEmail({
+    to: "cybersmartyouth@gmail.com",
+    subject: "Website feedback: " + clean(p.rating, 20),
+    body: "From: " + clean(p.who, 30) + "\nHow was it: " + clean(p.rating, 20) + "\n\n" + text
+  });
+  return ContentService.createTextOutput("ok");
+}
+
+// Run this once from the editor to allow the script to send email. It sends you a test.
+function test() {
+  doPost({ parameter: { who: "Test", rating: "Great", text: "This is a test from the script." } });
+}

@@ -78,6 +78,7 @@ details p{padding-bottom:16px}
 #signup{text-align:center}#signup p{margin-inline:auto}#signup .act{justify-content:center}
 .open{display:inline-block;margin-top:26px;padding:12px 24px;border:2px dashed currentColor;border-radius:14px;font-weight:700}
 .live{background:var(--pink);color:var(--pinkink);border-radius:26px;padding:clamp(22px,4vw,40px);margin-top:34px}.live h3{font-size:28px}.live p{margin-top:10px;max-width:62ch}.live ul{list-style:none;margin:16px 0 20px;padding:0}.live li{padding:3px 0}.live .fine{font-size:15px}
+.fb{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(22px,4vw,40px);margin-top:28px;max-width:760px}.fb fieldset{border:0;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}.fb legend,.fb>label{font-weight:700;padding:0;margin-bottom:4px}.fb fieldset label{display:inline-flex;align-items:center;gap:9px;min-height:44px}.fb input{width:22px;height:22px;margin:0;accent-color:#1f3fe0}.fb textarea{display:block;width:100%;margin:6px 0 10px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;resize:vertical}.fb .fine{font-size:15px;color:var(--soft)}.fb button{margin-top:18px}.fb button:disabled{opacity:.55}#fbmsg{font-weight:700;margin-top:14px}#fbmsg:empty{display:none}
 footer{padding-block:26px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 footer p{color:var(--soft)}
@@ -208,10 +209,23 @@ footer p{color:var(--soft)}
 <p class="lead">A parent or guardian signs up first. Then the student can start right away.</p>
 <div class="act go"><a class="btn" href="course.html" hidden>Sign up for a course</a><span class="open">Sign-ups open soon</span></div>
 </div></section>
+
+<section class="pink" id="feedback"><div class="in">
+<h2>Tell us what you think</h2>
+<p class="lead">What did you like, and what should we change? Students and parents can both answer.</p>
+<form class="fb" id="fb">
+<fieldset><legend>I am a</legend><label><input type="radio" name="who" value="Student" required>Student</label><label><input type="radio" name="who" value="Parent or guardian">Parent or guardian</label><label><input type="radio" name="who" value="Someone else">Someone else</label></fieldset>
+<fieldset><legend>How was it?</legend><label><input type="radio" name="rating" value="Great" required>Great</label><label><input type="radio" name="rating" value="Okay">Okay</label><label><input type="radio" name="rating" value="Needs work">Needs work</label></fieldset>
+<label for="fbtext">Your feedback</label>
+<textarea id="fbtext" rows="5" maxlength="2000" required aria-describedby="fbhint"></textarea>
+<p class="fine" id="fbhint">Please leave out names, addresses, phone numbers, school names and passwords. <span id="fbhow"></span></p>
+<button id="fbsend">Send feedback</button>
+<p id="fbmsg" role="status"></p>
+</form></div></section>
 </main>
 
 <footer><div class="in"><span class="logo"><svg viewBox="28 14 144 178" aria-hidden="true"><path d="M66 84V58a34 34 0 0 1 68 0V84" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M54 76H146Q172 76 172 102V136Q172 162 146 162H98L66 188Q60 192 60 184V162H54Q28 162 28 136V102Q28 76 54 76Z" fill="#ffc9dd"/><circle cx="100" cy="110" r="14" fill="#101a4d"/><path d="M100 112V138" stroke="#101a4d" stroke-width="13" stroke-linecap="round"/></svg>CyberSmart Youth</span>
-<span data-mail hidden><a></a></span><a id="insta" hidden>Instagram</a>
+<span data-mail hidden><a></a></span><a href="#feedback">Feedback</a><a id="insta" hidden>Instagram</a>
 <p>A free program</p></div></footer>
 
 <script src="courses.js"></script>
@@ -220,6 +234,7 @@ footer p{color:var(--soft)}
 const site = {
   courseNews: "",  // a line for the top of the page; empty shows "coming soon" or "open now"
   email: "cybersmartyouth@gmail.com",  // contact address for families
+  feedback: "",    // web address of the feedback script (see README.md); while empty, feedback opens the visitor's email app
   instagram: ""    // full link to the Instagram account
 };
 
@@ -245,6 +260,27 @@ document.querySelectorAll("[data-by]").forEach(e => { e.textContent = program.li
 if (program.liveForm) document.querySelectorAll("[data-form]").forEach(a => { a.href = program.liveForm; a.hidden = false; });
 document.querySelectorAll("[data-start]").forEach(e => { e.textContent = site.courseNews || news; });
 if (site.email) document.querySelectorAll("[data-mail]").forEach(e => { const a = e.querySelector("a"); a.href = "mailto:" + site.email; a.textContent = site.email; e.hidden = false; });
+$("fbhow").textContent = site.feedback ? "We do not ask who you are, so we cannot write back." : "This opens your email app, and we will see your email address. Students, ask a parent to send it.";
+$("fb").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("fbtext").value.trim(), msg = $("fbmsg"), pick = n => $("fb").elements[n].value;
+  if (!text) { msg.textContent = "Please write your feedback first."; return; }
+  if (!site.feedback) {
+    const body = `I am a: ${pick("who")}\nHow was it: ${pick("rating")}\n\n${text}`;
+    location.href = `mailto:${site.email}?subject=${encodeURIComponent("Website feedback")}&body=${encodeURIComponent(body)}`;
+    msg.textContent = `Now press send in your email app. If nothing opened, email ${site.email}.`;
+    return;
+  }
+  $("fbsend").disabled = true;
+  msg.textContent = "Sending...";
+  try {
+    const r = await fetch(site.feedback, { method: "POST", body: new URLSearchParams({ who: pick("who"), rating: pick("rating"), text }) });
+    if ((await r.text()).trim() !== "ok") throw 0;
+    $("fb").reset();
+    msg.textContent = "Thank you! Your feedback was sent.";
+  } catch { msg.textContent = `That did not send. Please try again, or email ${site.email}.`; }
+  $("fbsend").disabled = false;
+};
 if (site.instagram) { $("insta").href = site.instagram; $("insta").hidden = false; }
 
 let at = 0, right = 0;

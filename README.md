@@ -28,6 +28,16 @@ Sign-ups go from the website into a private Google Form. While `action` or `emai
 
 The site cannot tell whether Google accepted a sign-up, so test again after any change to the form. Never put sign-ups in this repository, because anyone can read it.
 
+## Feedback
+
+The feedback form on the home page goes to the program email. While `feedback` in `index.html` is empty, it opens the visitor's email app. To send it straight from the page, signed in to the program's Google account:
+
+1. At script.google.com, make a new project and replace its code with `feedback-script.txt`.
+2. Choose Deploy, New deployment, Web app. Set "Execute as" to yourself and "Who has access" to Anyone.
+3. Paste the web app address, which ends in `/exec`, beside `feedback`, and send a test.
+
+The script emails the feedback and saves nothing else. It never asks for names or contact details, because children use this site.
+
 ## Putting it online
 
 In the repository, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", then `main` and `/ (root)`. On a free GitHub account the repository must be public first.
